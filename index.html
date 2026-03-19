@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SA·SA · رابط وميض</title>
+    <!-- Google Fonts & Font Awesome for icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0b0c1a 0%, #1a1f35 100%);
+            min-height: 200vh; /* يضمن التمرير لتحت */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #fff;
+            padding: 1rem 1rem 4rem;
+        }
+
+        /* الحاوية الرئيسية */
+        .container {
+            max-width: 900px;
+            width: 100%;
+            margin-top: 2rem;
+        }
+
+        /* اللوجو اللامع SASA TOP 1 */
+        .glow-logo {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 3.2rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px #ffdd55, 0 0 20px #ffbb33, 0 0 40px #ff8800, 0 0 80px #ff5500;
+            animation: pulseGlow 1.5s infinite alternate ease-in-out;
+            background: linear-gradient(45deg, #fff6b0, #ffd966, #ffb347);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @keyframes pulseGlow {
+            0% { text-shadow: 0 0 5px #ffcc00, 0 0 15px #ffaa00, 0 0 30px #ff7700; opacity: 0.9; }
+            100% { text-shadow: 0 0 20px #ffee88, 0 0 40px #ffc800, 0 0 60px #ff9900, 0 0 90px #ff6600; opacity: 1; }
+        }
+
+        /* بطاقة إدخال البيانات */
+        .input-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            border-radius: 2.5rem;
+            padding: 2rem 2rem 1.8rem;
+            box-shadow: 0 25px 50px -8px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,200,50,0.2) inset;
+            margin-bottom: 2.5rem;
+        }
+
+        .input-card h2 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: #ffea9e;
+            border-right: 4px solid #f90;
+            padding-right: 1rem;
+        }
+
+        .input-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* أنواع الحقول */
+        .input-field {
+            flex: 2 1 250px;
+            background: #0d0e1a;
+            border: 2px solid #353b5c;
+            border-radius: 60px;
+            padding: 0.9rem 1.5rem;
+            font-size: 1.1rem;
+            color: white;
+            outline: none;
+            transition: 0.2s;
+            text-align: right;
+        }
+
+        .input-field:focus {
+            border-color: #f90;
+            box-shadow: 0 0 15px #ffa500;
+        }
+
+        .input-field::placeholder {
+            color: #7a80a5;
+            font-size: 0.95rem;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            background: #1f2440;
+            padding: 0.7rem 1.5rem;
+            border-radius: 60px;
+            border: 1px solid #f90;
+            justify-content: center;
+        }
+
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .radio-group input[type="radio"] {
+            accent-color: #f90;
+            width: 1.2rem;
+            height: 1.2rem;
+        }
+
+        .multi-hint {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 1.2rem;
+            color: #b9c2f0;
+            font-size: 1.1rem;
+            gap: 10px;
+            background: #00000030;
+            padding: 0.5rem;
+            border-radius: 40px;
+        }
+
+        .multi-hint i {
+            color: #ffaa33;
+        }
+
+        .btn-primary {
+            background: linear-gradient(145deg, #f90, #ff7700);
+            border: none;
+            border-radius: 60px;
+            padding: 1rem 2.8rem;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #0b0c1a;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #b35000, 0 10px 20px rgba(0,0,0,0.4);
+            transition: 0.08s linear;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            letter-spacing: 1px;
+            border: 1px solid #ffd966;
+        }
+
+        .btn-primary:active {
+            transform: translateY(7px);
+            box-shadow: 0 1px 0 #b35000, 0 5px 12px black;
+        }
+
+        .btn-secondary {
+            background: rgba(20, 30, 50, 0.9);
+            border: 2px solid #f90;
+            border-radius: 40px;
+            padding: 0.8rem 2rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #ffdb9d;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            transition: 0.2s;
+            box-shadow: 0 0 10px #ffa50080;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: #f90;
+            color: #111;
+            border-color: #fff3b3;
+        }
+
+        /* صندوق الرابط المولد */
+        .link-box {
+            background: #0a0c15;
+            border-radius: 60px;
+            border: 2px dashed #f90;
+            padding: 1rem 2rem;
+            margin: 1.8rem 0 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            box-shadow: 0 0 20px #ffaa0033;
+        }
+
+        .link-display {
+            font-size: 1.4rem;
+            direction: ltr;
+            background: #1e233b;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            color: #ffd966;
+            word-break: break-all;
+            flex: 1;
+            text-align: center;
+            border: 1px solid #ffbb33;
+        }
+
+        .copy-btn {
+            background: #2e3457;
+            border: none;
+            color: #ffd966;
+            padding: 0.5rem 1.5rem;
+            border-radius: 40px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid #f90;
+        }
+
+        .copy-btn:hover {
+            background: #f90;
+            color: #111;
+        }
+
+        .timer-info {
+            font-size: 1.3rem;
+            background: #23284b;
+            padding: 0.5rem 1.8rem;
+            border-radius: 60px;
+            display: inline-block;
+            margin: 0.5rem 0 1rem;
+            border: 1px solid #ffa500;
+        }
+
+        /* عدادات الصفحات */
+        .pagination-strip {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0 1rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .page-badge {
+            background: #23284b;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 3px solid #4b5079;
+            color: #aab3f0;
+            transition: 0.2s;
+        }
+
+        .page-badge.active-page {
+            border-color: #f90;
+            background: #f90;
+            color: #0b0c1a;
+            box-shadow: 0 0 25px #f90;
+            transform: scale(1.1);
+        }
+
+        .next-btn-container {
+            display: flex;
+            justify-content: center;
+            margin: 2.5rem 0 1rem;
+        }
+
+        .ad-note {
+            background: #10131f;
+            border-radius: 40px;
+            padding: 0.5rem 1.8rem;
+            color: #bbb;
+            border: 1px solid #ffaa3370;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .ad-note i {
+            color: #ffaa33;
+        }
+
+        /* فاصل جميل */
+        hr {
+            border: 1px solid #f90;
+            width: 80%;
+            margin: 2rem auto;
+            opacity: 0.4;
+        }
+
+        /* تنسيق متعدد المدخلات (تم إظهاره عبر JS) */
+        .extra-items-area {
+            background: #101524;
+            border-radius: 2rem;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .extra-items-list {
+            list-style: none;
+            font-size: 1.1rem;
+        }
+
+        .extra-items-list li {
+            border-bottom: 1px solid #f90;
+            padding: 0.4rem;
+        }
+
+        .fa-star {
+            color: gold;
+        }
+
+        /* التمرير السفلي */
+        .spacer {
+            height: 30vh;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- SASA TOP 1 اللامع -->
+        <div class="glow-logo">SASA TOP 1</div>
+
+        <!-- بطاقة إدخال البيانات + اختيار نوع -->
+        <div class="input-card">
+            <h2><i class="fas fa-link" style="color: #f90;"></i> حط رابط / ملف / صورة / قناة</h2>
+            <div class="input-flex">
+                <input type="text" id="mainInput" class="input-field" placeholder="مثال: https://t.me/sasa أو ملف.jpg أو @قناة" value="https://t.me/sasatop">
+                <div class="radio-group" id="typeRadio">
+                    <label><input type="radio" name="dataType" value="link" checked> <i class="fas fa-link"></i> رابط</label>
+                    <label><input type="radio" name="dataType" value="file"> <i class="fas fa-file"></i> ملف</label>
+                    <label><input type="radio" name="dataType" value="image"> <i class="fas fa-image"></i> صورة</label>
+                    <label><input type="radio" name="dataType" value="telegram"> <i class="fab fa-telegram"></i> قناة</label>
+                </div>
+            </div>
+            <div class="multi-hint">
+                <i class="fas fa-plus-circle fa-xl"></i>
+                <span>تقدر تحط أكتر من حاجة (افصل بينهم بفاصلة , )</span>
+            </div>
+        </div>
+
+        <!-- زر توليد الرابط -->
+        <div style="display: flex; justify-content: center;">
+            <button class="btn-primary" id="generateBtn"><i class="fas fa-magic"></i> وَلّد الرابط</button>
+        </div>
+
+        <!-- منطقة عرض الرابط المولد + عداد 20 ثانية -->
+        <div id="generatedLinkSection" style="display: none;">
+            <div class="link-box">
+                <span class="link-display" id="generatedLink">https://sasa.top/xyz</span>
+                <button class="copy-btn" id="copyLinkBtn"><i class="far fa-copy"></i> نسخ</button>
+            </div>
+            <div class="timer-info" id="timerDisplay">⏳ 20 ثانية متبقية</div>
+        </div>
+
+        <!-- ترقيم الصفحات (1/4, 2/4 ...) -->
+        <div class="pagination-strip" id="pageIndicators">
+            <span class="page-badge active-page" id="page1">1</span>
+            <span class="page-badge" id="page2">2</span>
+            <span class="page-badge" id="page3">3</span>
+            <span class="page-badge" id="page4">4</span>
+        </div>
+
+        <!-- محتوى الصفحة الحالية (أي حاجة) -->
+        <div id="pageContent" style="background: #141b33; border-radius: 2rem; padding: 2rem; text-align: center; border: 1px solid #f90; min-height: 200px;">
+            <h3 style="color:#ffdb9d;"><i class="fas fa-crown" style="color: gold;"></i> الصفحة 1 <i class="fas fa-crown" style="color: gold;"></i></h3>
+            <p style="font-size:1.3rem;">أهلاً بك في SASA TOP 1 · المحتوى حسب اختيارك</p>
+            <div id="itemsPreview"></div> <!-- لعرض العناصر المدخلة -->
+        </div>
+
+        <!-- زرار "التالي" وملاحظة الاعلان -->
+        <div class="next-btn-container">
+            <button class="btn-secondary" id="nextPageBtn"><i class="fas fa-arrow-down"></i> التالي <i class="fas fa-ad"></i></button>
+        </div>
+        <div class="ad-note">
+            <i class="fas fa-exclamation-triangle"></i> الضغط على "التالي" بيفتح إعلان، بعد ما ترجع اضغط تاني يكمل.
+        </div>
+
+        <!-- منطقة تحت (التمرير لتحت) -->
+        <div id="bottomArea" style="margin-top: 3rem; padding: 2rem; background: #1b203b; border-radius: 3rem; text-align: center; border: 2px solid #f90;">
+            <i class="fas fa-arrow-down fa-bounce fa-2xl" style="color: #f90;"></i>
+            <p style="font-size: 1.5rem; margin-top: 0.5rem;">نزلت تحت تمام (الصفحة الأخيرة) ✨</p>
+            <p style="color: #ccc;">لو ضغطت "التالي" في الصفحة 4 بتنزل لتحت تلقائي</p>
+        </div>
+
+    </div>
+
+    <script>
+        (function() {
+            // عناصر الصفحة
+            const mainInput = document.getElementById('mainInput');
+            const generateBtn = document.getElementById('generateBtn');
+            const generatedLinkSection = document.getElementById('generatedLinkSection');
+            const generatedLinkSpan = document.getElementById('generatedLink');
+            const copyBtn = document.getElementById('copyLinkBtn');
+            const timerDisplay = document.getElementById('timerDisplay');
+            const pageIndicators = document.querySelectorAll('.page-badge');
+            const pageContentDiv = document.getElementById('pageContent');
+            const nextBtn = document.getElementById('nextPageBtn');
+            const itemsPreview = document.getElementById('itemsPreview');
+
+            // حالة الصفحة
+            let currentPage = 1;               // 1..4
+            let timerInterval = null;
+            let timeLeft = 20;                  // ثانية
+            let generatedRawData = '';           // النص الأصلي المدخل
+            let currentDataType = 'link';         // radio value
+
+            // تحديث ألوان الصفحات
+            function updatePageIndicators() {
+                pageIndicators.forEach((el, idx) => {
+                    if (idx + 1 === currentPage) {
+                        el.classList.add('active-page');
+                    } else {
+                        el.classList.remove('active-page');
+                    }
+                });
+            }
+
+            // عرض محتوى الصفحة (نوع ديناميكي)
+            function renderPageContent() {
+                let items = [];
+                if (generatedRawData.trim() !== '') {
+                    // فصل بفاصلة وإزالة الفراغات
+                    items = generatedRawData.split(',').map(s => s.trim()).filter(s => s !== '');
+                } else {
+                    items = ['لا يوجد بيانات بعد'];
+                }
+
+                // بناء واجهة سريعة حسب النوع
+                let html = `<h3 style="color:#ffdb9d;"><i class="fas fa-star"></i> الصفحة ${currentPage} <i class="fas fa-star"></i></h3>`;
+                html += `<p style="font-size:1.1rem; color:#ccc;">العناصر (${items.length})`;
+                if (items.length > 0) {
+                    html += `<ul class="extra-items-list" style="text-align: right; margin-top:1rem;">`;
+                    items.forEach((it, index) => {
+                        let icon = '<i class="fas fa-link"></i>';
+                        if (currentDataType === 'file') icon = '<i class="fas fa-file"></i>';
+                        else if (currentDataType === 'image') icon = '<i class="fas fa-image"></i>';
+                        else if (currentDataType === 'telegram') icon = '<i class="fab fa-telegram"></i>';
+                        html += `<li>${icon} ${it} </li>`;
+                    });
+                    html += `</ul>`;
+                } else {
+                    html += `<p>اكتب حاجة واضغط "وَلّد الرابط"</p>`;
+                }
+                // إضافة صورة افتراضية لو النوع image
+                if (currentDataType === 'image' && items.length > 0) {
+                    html += `<div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:1rem 0;">`;
+                    items.forEach(it => {
+                        if (it.match(/\.(jpeg|jpg|gif|png|webp)/i) || it.startsWith('http')) {
+                            html += `<img src="${it}" alt="صورة" style="max-width:120px; border-radius:20px; border:2px solid #f90;" onerror="this.style.display='none'">`;
+                        } else {
+                            html += `<span style="background:#333; padding:0.5rem;">${it} (ليس رابط صورة)</span>`;
+                        }
+                    });
+                    html += `</div>`;
+                }
+                pageContentDiv.innerHTML = html;
+            }
+
+            // توليد رابط عشوائي (محاكاة)
+            function generateTempLink() {
+                const randomStr = Math.random().toString(36).substring(2, 10);
+                return `https://sasa-top-1.com/${randomStr}`;
+            }
+
+            // بدء عداد 20 ثانية
+            function startTimer(linkElement) {
+                if (timerInterval) clearInterval(timerInterval);
+                timeLeft = 20;
+                timerDisplay.innerText = `⏳ 20 ثانية متبقية`;
+
+                timerInterval = setInterval(() => {
+                    timeLeft -= 1;
+                    timerDisplay.innerText = `⏳ ${timeLeft} ثانية متبقية`;
+                    if (timeLeft <= 0) {
+                        clearInterval(timerInterval);
+                        timerInterval = null;
+                        timerDisplay.innerText = `✅ انتهى! الرابط لم يعد صالحًا.`;
+                        // يمكنك إضافة إجراء آخر (مثلاً إخفاء الرابط)
+                    }
+                }, 1000);
+            }
+
+            // إظهار القسم وتجديد الرابط
+            function refreshGeneratedLink() {
+                const newLink = generateTempLink();
+                generatedLinkSpan.innerText = newLink;
+                generatedLinkSection.style.display = 'block';
+                startTimer(newLink);
+            }
+
+            // عند الضغط على توليد
+            generateBtn.addEventListener('click', () => {
+                // قراءة نوع الراديو المحدد
+                const selectedRadio = document.querySelector('input[name="dataType"]:checked');
+                if (selectedRadio) currentDataType = selectedRadio.value;
+
+                generatedRawData = mainInput.value.trim() || 'رابط تجريبي';
+                // توليد الرابط واظهاره
+                refreshGeneratedLink();
+                // إعادة عرض المحتوى
+                renderPageContent();
+
+                // ما لم يكن currentPage = 1  (نبقى على الصفحة 1)
+                if (currentPage !== 1) {
+                    currentPage = 1;
+                    updatePageIndicators();
+                    renderPageContent();
+                } else {
+                    // تحديث الصفحة الحالية
+                    renderPageContent();
+                }
+            });
+
+            // نسخ الرابط
+            copyBtn.addEventListener('click', () => {
+                navigator.clipboard.writeText(generatedLinkSpan.innerText).then(() => {
+                    alert('تم النسخ! ✓');
+                }).catch(() => alert('فشل النسخ'));
+            });
+
+            // دالة فتح إعلان ومن ثم العودة (محاكاة)
+            function openAdAndThen(callback) {
+                // فتح إعلان (نافذة فارغة أو رابط وهمي)
+                window.open('https://www.google.com', '_blank'); // مجرد مثال
+                // بعد فتح الإعلان، نقدر ننفذ callback بشرط المستخدم يرجع يضغط تاني
+                // هنستخدم "confirm" عشان نحاكي "بعد ما ترجع اضغط يشتغل"
+                // لكن الأجمل: إظهار رسالة ثم ينفذ callback بعد الضغط على "موافق"
+                // حسب طلبك: "يقوم فاتح اعلان بعد كده ارجع واضغط يشتغل"
+                // هنستخدم confirm أو رسالة تنبيهية.
+                setTimeout(() => {
+                    // نعطي المستخدم فرصة يركز
+                    const userReady = confirm('✅ تم فتح الإعلان. بعد ما ترجع للصفحة اضغط OK عشان يكمل الإجراء.');
+                    if (userReady) {
+                        callback();
+                    } else {
+                        alert('مش مشكلة, اضغط على التاني مرة تانية.');
+                    }
+                }, 300);
+            }
+
+            // حركة التالي: تنتقل للصفحة التالية، وعند الصفحة 4 تنزل لتحت
+            function goToNextPage() {
+                if (currentPage < 4) {
+                    currentPage++;
+                    updatePageIndicators();
+                    renderPageContent();
+
+                    // لو وصلنا للصفحة 4, نضيف تأثير تمرير لتحت بعد فترة صغيرة
+                    if (currentPage === 4) {
+                        setTimeout(() => {
+                            window.scrollTo({
+                                top: document.body.scrollHeight,
+                                behavior: 'smooth'
+                            });
+                        }, 200);
+                    }
+                } else if (currentPage === 4) {
+                    // الصفحة 4، ننزل للتحت خالص ( bottomArea )
+                    window.scrollTo({
+                        top: document.body.scrollHeight,
+                        behavior: 'smooth'
+                    });
+                }
+            }
+
+            // معالج ضغط زرار "التالي"
+            nextBtn.addEventListener('click', () => {
+                // فتح إعلان أولاً .. ثم بعد الرجوع ننفذ goToNextPage
+                openAdAndThen(() => {
+                    goToNextPage();
+                });
+            });
+
+            // حفظ حالة الراديو عند التغيير
+            document.querySelectorAll('input[name="dataType"]').forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    currentDataType = e.target.value;
+                    // لو عايز تعكس على العرض
+                    if (generatedRawData) renderPageContent();
+                });
+            });
+
+            // أي تهيئة أولية: عرض محتوى أولي (صفحة 1)
+            generatedRawData = mainInput.value;
+            renderPageContent();
+            updatePageIndicators();
+
+            // إضافة إمكانية فصل بفاصلة (لقد تم)
+        })();
+    </script>
+    <!-- خداع بصري لأسفل الصفحة -->
+    <div style="margin-top: 4rem; color: #aaa; font-size: 0.9rem; text-align: center;">
+        <i class="fas fa-bolt" style="color: #f90;"></i> SASA TOP 1 · يمكنك إدخال عدة عناصر مفصولة بفاصلة
+    </div>
+</body>
+</html>
